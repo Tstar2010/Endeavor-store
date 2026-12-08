@@ -9,3 +9,14 @@
 .status-card p:not(.eyebrow){color:#aaa;font-size:13px;line-height:1.7}
 .status-link{display:inline-block;margin-top:28px;border-bottom:1px solid #aaa;padding-bottom:8px;font-size:10px;letter-spacing:.15em}
 .primary-btn:disabled{opacity:.6;cursor:wait}
+
+/* ENDEAVOR navigation: keep the landing screen fixed until a destination is chosen. */
+body.home-view{height:100svh;overflow:hidden}
+body.home-view main>.section,body.home-view main>.footer{display:none}
+body:not(.home-view) main>.hero{height:100svh;min-height:560px}
+.choice-label{display:block;font-size:9px;letter-spacing:.16em;color:#777;margin:13px 0 6px}
+.choice-select{width:100%;border:1px solid #bbb;background:transparent;color:#111;padding:11px 9px;font-size:11px}
+.product-actions .choice-select{min-width:0;flex:1}
+.product-actions button{min-height:39px}
+.product-image img{object-fit:contain;background:#e5e5e1}
+@media(max-width:600px){.product-image{aspect-ratio:4/5}.product-actions{align-items:stretch}}

@@ -1,6 +1,11 @@
+// Trusted server-side catalogue. Keep prices, sizes and colour names in sync with config.js.
+const SIZES = ["S", "M", "L", "XL", "XXL"];
 const CATALOG = {
-  "swag-right-way": { name: "SWAG THE RIGHT WAY TEE", price: 17500, sizes: ["S","M","L","XL","XXL"] },
-  "legacy-polo": { name: "ENDEAVOR LEGACY POLO", price: 32500, sizes: ["S","M","XL"] }
+  "swag-right-way": { name: "SWAG THE RIGHT WAY TEE", price: 15000, sizes: SIZES },
+  "legacy-polo": { name: "ENDEAVOR LEGACY POLO", price: 32500, sizes: SIZES },
+  "swag-right-way-polo": { name: "ENDEAVOR SWAG THE RIGHT WAY POLO", price: 35000, sizes: SIZES, colors: ["Green", "Blue", "Red"] },
+  "first-lady-polo": { name: "ENDEAVOR FIRST LADY POLO", price: 34500, sizes: SIZES, colors: ["Black & White", "Pink & White", "Pink & Black"] },
+  "angellic-rebellion-shorts": { name: "ENDEAVOR ANGELLIC REBELLION JOGGER SHORTS", price: 17500, sizes: SIZES, colors: ["Black", "Red", "Blue"] }
 };
 
 export async function onRequestPost({ request, env }) {
@@ -16,9 +21,12 @@ export async function onRequestPost({ request, env }) {
     const p = CATALOG[item.id];
     const qty = Math.max(1, Math.min(10, Number(item.qty) || 1));
     const size = String(item.size || "");
+    const color = String(item.color || "");
     if (!p || !p.sizes.includes(size)) return json({ message: "One of the selected products or sizes is invalid." }, 400);
+    if (p.colors && !p.colors.includes(color)) return json({ message: "Choose a valid colour for each product." }, 400);
+    if (!p.colors && color) return json({ message: "Invalid colour selection." }, 400);
     amount += p.price * qty;
-    lines.push({ product: p.name, size, quantity: qty, unit_price: p.price });
+    lines.push({ product: p.name, ...(color ? { color } : {}), size, quantity: qty, unit_price: p.price });
   }
   if (amount < 100) return json({ message: "Order total is invalid." }, 400);
   const origin = new URL(request.url).origin;
@@ -28,11 +36,7 @@ export async function onRequestPost({ request, env }) {
     channels: ["card", "bank", "bank_transfer", "ussd"],
     metadata: {
       cancel_action: origin,
-      customer: {
-        name: String(customer.name || "").slice(0,100),
-        phone: String(customer.phone || "").slice(0,30),
-        address: String(customer.address || "").slice(0,500)
-      },
+      customer: { name: String(customer.name || "").slice(0,100), phone: String(customer.phone || "").slice(0,30), address: String(customer.address || "").slice(0,500) },
       items: lines
     }
   };
@@ -45,7 +49,4 @@ export async function onRequestPost({ request, env }) {
   if (!response.ok || !data.status || !data.data?.authorization_url) return json({ message: data.message || "Could not start payment. Please try again." }, 502);
   return json({ authorization_url: data.data.authorization_url, reference: data.data.reference });
 }
-
-function json(data, status=200) {
-  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
-}
+function json(data, status=200) { return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }); }

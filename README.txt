@@ -1,35 +1,38 @@
-ENDEAVOR — CLOUDFLARE PAGES STORE WITH PAYSTACK CHECKOUT
-=========================================================
+ENDEAVOR — CLOUDFLARE PAGES STORE
 
-PAYMENT FLOW
-- Product cart and size selection.
-- Customer enters name, phone, email and delivery address.
-- Website creates a Paystack transaction through a Cloudflare Pages Function.
-- Customer pays on Paystack hosted checkout (card, bank, bank transfer, USSD where enabled).
-- Customer returns to success.html and the site verifies the transaction server-side.
+CONTENTS
+- index.html, styles.css, app.js, config.js
+- assets/ product and temporary hero images
+- functions/api/initialize.js and verify.js (Cloudflare Pages Functions)
+- success.html
 
-IMPORTANT ACCOUNT REQUIREMENT
-A Paystack merchant account and live payment keys are required to receive real customer payments. Since the store owner is under 18, an adult parent/guardian or legally eligible business owner must set up and manage the merchant/payment account and agree to the provider's terms. Do not falsify age or identity details. You can develop and test with test keys under the responsible adult's supervision.
+PRODUCTS / CATALOGUE
+The customer-facing catalogue is in config.js. The trusted server-side prices, sizes and colour choices are in functions/api/initialize.js. Keep these matching whenever products change.
 
-SETUP BEFORE DEPLOYMENT
-1. Update config.js product names, prices, sizes and product images.
-2. IMPORTANT: Keep the server-side catalogue in functions/api/initialize.js in sync with config.js. The server catalogue is the trusted price source.
-3. Create a Cloudflare Pages project and deploy the contents of this folder.
-4. In Cloudflare: Workers & Pages > your Pages project > Settings > Variables and Secrets.
-5. Add an encrypted Secret named PAYSTACK_SECRET_KEY. Use the TEST secret key for test mode first. Never put a secret key in config.js, app.js, or any public file.
-6. Redeploy after adding the secret.
-7. Test the complete checkout using Paystack test credentials before switching to live keys.
-8. For live payments, the responsible adult/business owner completes Paystack onboarding and adds the live secret key as an encrypted Cloudflare secret.
+All products currently use sizes S, M, L, XL, XXL.
+Prices:
+- SWAG THE RIGHT WAY TEE — NGN 15,000
+- ENDEAVOR LEGACY POLO — NGN 32,500
+- ENDEAVOR SWAG THE RIGHT WAY POLO — NGN 35,000
+- ENDEAVOR FIRST LADY POLO — NGN 34,500
+- ENDEAVOR ANGELLIC REBELLION JOGGER SHORTS — NGN 17,500
 
-PAYMENT SAFETY
-- The browser never receives the Paystack secret key.
-- The server calculates the order total from its own catalogue.
-- The site checks transaction status server-side before showing payment success.
-- Do not deliver orders based only on a browser redirect; confirm the payment in the payment dashboard as part of fulfilment.
-- This starter does not yet save orders to a permanent order database or send automatic email receipts. Add an order database/email workflow before relying on it for high-volume fulfilment.
-- Payment provider charges and eligibility apply; Cloudflare hosting can be free within its plan limits.
+COLOUR OPTIONS
+- SWAG THE RIGHT WAY POLO: Green, Blue, Red
+- FIRST LADY POLO: Black & White, Pink & White, Pink & Black
+- ANGELLIC REBELLION SHORTS: Black, Red, Blue
 
-EDITING
-- assets/hero-temporary.webp: replace with official photoshoot image later.
-- config.js: frontend product names, prices, sizes, email and currency display.
-- functions/api/initialize.js: trusted server-side product catalogue and prices.
+The shorts now have black, red and blue generated colourway mockups based on the supplied grey reference. Confirm the production garment colours and print placement against the final samples before launch. The Legacy Polo currently has no product photo in the supplied files.
+
+HOMEPAGE
+The home screen is fixed to one viewport. Visitors can use EXPLORE COLLECTION or the menu to open Products, About or Contact. The current hero image is temporary; replace assets/hero-temporary.webp with the official photoshoot image later, keeping the same filename or updating the CSS path.
+
+DEPLOYMENT / PAYMENTS
+Upload the CONTENTS of this folder to the existing GitHub repository, preserving the functions/api folder structure. Cloudflare Pages build settings for this static site: Framework preset None, build command blank, build output directory ., root directory blank.
+
+Set PAYSTACK_SECRET_KEY as an encrypted Cloudflare Pages secret under Settings > Variables and Secrets. Never place a secret key in config.js, app.js, or any public file. Use a test secret key first, managed by an eligible adult/guardian merchant account. Test checkout before any live launch. The payment initialization function calculates totals from its own server-side catalogue.
+
+The starter still does not provide permanent order storage or automatic store-owner notifications/email receipts. Verify successful transactions in the Paystack dashboard before fulfilment.
+
+CONTACT
+Replace YOUR-EMAIL@example.com in config.js with the store contact email before launch.

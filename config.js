@@ -1,31 +1,62 @@
-/*
-  ENDEAVOR STORE SETTINGS
-  1) Add your WhatsApp number below in international format, digits only.
-     Example format for Nigeria: 2348012345678 (do not include +).
-  2) Update contactEmail.
-  3) Edit products below with your confirmed names, prices, sizes and image paths.
-*/
+/* ENDEAVOR storefront catalogue. Keep this in sync with functions/api/initialize.js. */
 window.STORE_CONFIG = {
   brand: "ENDEAVOR",
-  whatsappNumber: "2340000000000", // REPLACE with your business WhatsApp number
-  contactEmail: "YOUR-EMAIL@example.com", // REPLACE with your business email
+  contactEmail: "YOUR-EMAIL@example.com",
   currency: "NGN",
+  sizes: ["S", "M", "L", "XL", "XXL"],
   products: [
     {
       id: "swag-right-way",
       name: "SWAG THE RIGHT WAY TEE",
-      price: 17500,
+      price: 15000,
       sizes: ["S", "M", "L", "XL", "XXL"],
-      image: "",
-      description: "ENDEAVOR first drop"
+      image: "assets/swag-right-way-tee.webp",
+      description: "ENDEAVOR — Swag the right way"
     },
     {
       id: "legacy-polo",
       name: "ENDEAVOR LEGACY POLO",
       price: 32500,
-      sizes: ["S", "M", "XL"],
+      sizes: ["S", "M", "L", "XL", "XXL"],
       image: "",
       description: "Legacy collection"
+    },
+    {
+      id: "swag-right-way-polo",
+      name: "ENDEAVOR SWAG THE RIGHT WAY POLO",
+      price: 35000,
+      sizes: ["S", "M", "L", "XL", "XXL"],
+      description: "Swag the right way — three colour options",
+      colors: [
+        { name: "Green", image: "assets/swag-polo-green.webp" },
+        { name: "Blue", image: "assets/swag-polo-blue.webp" },
+        { name: "Red", image: "assets/swag-polo-red.webp" }
+      ]
+    },
+    {
+      id: "first-lady-polo",
+      name: "ENDEAVOR FIRST LADY POLO",
+      price: 34500,
+      sizes: ["S", "M", "L", "XL", "XXL"],
+      description: "First Lady collection — three colour options",
+      colors: [
+        { name: "Black & White", image: "assets/first-lady-black-white.webp" },
+        { name: "Pink & White", image: "assets/first-lady-pink-white.webp" },
+        { name: "Pink & Black", image: "assets/first-lady-pink-black.webp" }
+      ]
+    },
+    {
+      id: "angellic-rebellion-shorts",
+      name: "ENDEAVOR ANGELLIC REBELLION JOGGER SHORTS",
+      price: 17500,
+      sizes: ["S", "M", "L", "XL", "XXL"],
+      image: "assets/angellic-rebellion-shorts-black.webp",
+      description: "Angellic Rebellion — three colour options",
+      colors: [
+        { name: "Black", image: "assets/angellic-rebellion-shorts-black.webp" },
+        { name: "Red", image: "assets/angellic-rebellion-shorts-red.webp" },
+        { name: "Blue", image: "assets/angellic-rebellion-shorts-blue.webp" }
+      ]
     }
   ]
 };

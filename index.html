@@ -9,13 +9,13 @@
   <link rel="preload" as="image" href="assets/hero-temporary.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-view">
   <main>
     <section class="hero" id="home" aria-label="ENDEAVOR homepage">
       <div class="hero-photo"></div>
       <header class="topbar">
         <button class="icon-btn menu-trigger" aria-label="Open menu" id="menuOpen"><span class="hamburger"></span></button>
-        <a class="wordmark" href="#home" aria-label="ENDEAVOR home">ENDEAVOR</a>
+        <a class="wordmark" href="#home" id="homeWordmark" aria-label="ENDEAVOR home">ENDEAVOR</a>
         <button class="icon-btn bag-trigger" id="cartOpen" aria-label="Open shopping bag">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
           <span class="cart-count" id="cartCount">0</span>
@@ -23,7 +23,7 @@
       </header>
       <div class="hero-bottom">
         <p>SWAG THE RIGHT WAY.</p>
-        <a class="enter-link" href="#shop">EXPLORE COLLECTION <span>↗</span></a>
+        <a class="enter-link" href="#shop" id="exploreCollection">SHOP <span>↗</span></a>
       </div>
       <div class="hero-index">INDEPENDENT STREETWEAR · LAGOS</div>
     </section>
