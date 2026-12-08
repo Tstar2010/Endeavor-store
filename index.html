@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="ENDEAVOR — Swag the right way. Discover the collection.">
+  <title>ENDEAVOR — Swag the Right Way</title>
+  <link rel="preload" as="image" href="assets/hero-temporary.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero" id="home" aria-label="ENDEAVOR homepage">
+      <div class="hero-photo"></div>
+      <header class="topbar">
+        <button class="icon-btn menu-trigger" aria-label="Open menu" id="menuOpen"><span class="hamburger"></span></button>
+        <a class="wordmark" href="#home" aria-label="ENDEAVOR home">ENDEAVOR</a>
+        <button class="icon-btn bag-trigger" id="cartOpen" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </header>
+      <div class="hero-bottom">
+        <p>SWAG THE RIGHT WAY.</p>
+        <a class="enter-link" href="#shop">EXPLORE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-index">INDEPENDENT STREETWEAR · LAGOS</div>
+    </section>
+
+    <section class="collection section" id="shop">
+      <div class="section-head">
+        <div><p class="eyebrow">THE ENDEAVOR COLLECTION</p><h1>Selected pieces.</h1></div>
+        <p class="section-note">Designed with intention.<br>Made to be worn your way.</p>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="about section" id="about">
+      <p class="eyebrow">OUR POINT OF VIEW</p>
+      <h2>SWAG THE<br>RIGHT WAY.</h2>
+      <p>ENDEAVOR is built around individuality, effort and expression. Wear what moves you.</p>
+    </section>
+
+    <footer class="footer" id="contact">
+      <a class="wordmark footer-mark" href="#home">ENDEAVOR</a>
+      <p>Questions about an order or a piece?</p>
+      <a href="mailto:YOUR-EMAIL@example.com" id="contactEmail">CONTACT ENDEAVOR ↗</a>
+      <small>© <span id="year"></span> ENDEAVOR. ALL RIGHTS RESERVED.</small>
+    </footer>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <nav class="drawer menu-drawer" id="menuDrawer" aria-label="Main menu">
+    <div class="drawer-head"><span class="drawer-label">MENU</span><button class="close-btn" id="menuClose" aria-label="Close menu">×</button></div>
+    <a class="drawer-link" href="#shop">Products <span>↗</span></a>
+    <a class="drawer-link" href="#about">About <span>↗</span></a>
+    <a class="drawer-link" href="#contact">Contact <span>↗</span></a>
+    <p class="drawer-foot">SWAG THE RIGHT WAY.</p>
+  </nav>
+
+  <aside class="drawer cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head"><span class="drawer-label">YOUR BAG <span id="bagCount">(0)</span></span><button class="close-btn" id="cartClose" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div class="subtotal"><span>SUBTOTAL</span><strong id="subtotal">₦0</strong></div>
+      <p class="shipping-note">Shipping and delivery details are confirmed at checkout.</p>
+      <button class="primary-btn" id="checkoutOpen">CONTINUE TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <section class="checkout-modal" id="checkoutModal" aria-label="Checkout" aria-hidden="true">
+    <div class="checkout-panel">
+      <div class="drawer-head"><span class="drawer-label">CHECKOUT</span><button class="close-btn" id="checkoutClose" aria-label="Close checkout">×</button></div>
+      <form id="checkoutForm">
+        <label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+        <label>Phone number<input name="phone" autocomplete="tel" required placeholder="Your phone number"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Delivery address<textarea name="address" autocomplete="street-address" required placeholder="Street, area, city"></textarea></label>
+        <label>Order notes (optional)<textarea name="notes" placeholder="Anything we should know?"></textarea></label>
+        <div class="subtotal checkout-total"><span>ORDER TOTAL</span><strong id="checkoutTotal">₦0</strong></div>
+        <button class="primary-btn" type="submit">PAY SECURELY ONLINE</button>
+        <p class="form-note">Pay online by card, bank or another available Paystack method. Your payment is verified before it is marked successful.</p>
+        <p class="form-error" id="formError"></p>
+      </form>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
