@@ -1,4 +1,5 @@
-/* ENDEAVOR storefront catalogue. Keep this in sync with functions/api/initialize.js. */
+
+/* ENDEAVOR storefront catalogue */
 window.STORE_CONFIG = {
   brand: "ENDEAVOR",
   contactEmail: "YOUR-EMAIL@example.com",
@@ -10,7 +11,7 @@ window.STORE_CONFIG = {
       name: "SWAG THE RIGHT WAY TEE",
       price: 15000,
       sizes: ["S", "M", "L", "XL", "XXL"],
-      image: "assets/swag-right-way-tee.webp",
+      image: "swag-right-way-tee.webp",
       description: "ENDEAVOR — Swag the right way"
     },
     {
@@ -18,7 +19,7 @@ window.STORE_CONFIG = {
       name: "ENDEAVOR LEGACY POLO",
       price: 32500,
       sizes: ["S", "M", "L", "XL", "XXL"],
-      image: "",
+      image: "legacy-polo.webp",
       description: "Legacy collection"
     },
     {
@@ -28,9 +29,9 @@ window.STORE_CONFIG = {
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "Swag the right way — three colour options",
       colors: [
-        { name: "Green", image: "assets/swag-polo-green.webp" },
-        { name: "Blue", image: "assets/swag-polo-blue.webp" },
-        { name: "Red", image: "assets/swag-polo-red.webp" }
+        { name: "Green", image: "swag-polo-green.webp" },
+        { name: "Blue", image: "swag-polo-blue.webp" },
+        { name: "Red", image: "swag-polo-red.webp" }
       ]
     },
     {
@@ -40,9 +41,9 @@ window.STORE_CONFIG = {
       sizes: ["S", "M", "L", "XL", "XXL"],
       description: "First Lady collection — three colour options",
       colors: [
-        { name: "Black & White", image: "assets/first-lady-black-white.webp" },
-        { name: "Pink & White", image: "assets/first-lady-pink-white.webp" },
-        { name: "Pink & Black", image: "assets/first-lady-pink-black.webp" }
+        { name: "Black & White", image: "first-lady-black-white.webp" },
+        { name: "Pink & White", image: "first-lady-pink-white.webp" },
+        { name: "Pink & Black", image: "first-lady-pink-black.webp" }
       ]
     },
     {
@@ -50,12 +51,12 @@ window.STORE_CONFIG = {
       name: "ENDEAVOR ANGELLIC REBELLION JOGGER SHORTS",
       price: 17500,
       sizes: ["S", "M", "L", "XL", "XXL"],
-      image: "assets/angellic-rebellion-shorts-black.webp",
+      image: "angellic-rebellion-shorts-black.webp",
       description: "Angellic Rebellion — three colour options",
       colors: [
-        { name: "Black", image: "assets/angellic-rebellion-shorts-black.webp" },
-        { name: "Red", image: "assets/angellic-rebellion-shorts-red.webp" },
-        { name: "Blue", image: "assets/angellic-rebellion-shorts-blue.webp" }
+        { name: "Black", image: "angellic-rebellion-shorts-black.webp" },
+        { name: "Red", image: "angellic-rebellion-shorts-red.webp" },
+        { name: "Blue", image: "angellic-rebellion-shorts-blue.webp" }
       ]
     }
   ]
